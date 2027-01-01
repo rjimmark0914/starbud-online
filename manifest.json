@@ -1,0 +1,25 @@
+{
+  "name": "星芽物語 Online",
+  "short_name": "星芽物語",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2a1650",
+  "theme_color": "#2a1650",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
