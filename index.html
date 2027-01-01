@@ -526,19 +526,51 @@ const SND={
  die(){[440,392,330,220].forEach((f,i)=>tone(f,'triangle',.4,.26,0,i*.17))},click(){tone(900,'sine',.05,.14,1200)},no(){tone(200,'square',.12,.1,150)},
  warp(){[330,440,587,784,1047,1397].forEach((f,i)=>tone(f,'sine',.35,.2,f*1.5,i*.05));nz(.7,.25,600,2,5000)},ench(){[660,880,1320].forEach((f,i)=>tone(f,'triangle',.35,.2,0,i*.07))},
  star(){[784,988,1319,1568,2093].forEach((f,i)=>tone(f,'triangle',.45,.26,0,i*.07));nz(.5,.2,7000,2,3000)},thunder(){nz(.35,.8,2600,.5,200);tone(140,'sawtooth',.3,.25,40)},screech(){tone(1900,'sawtooth',.16,.1,1100);tone(2300,'square',.1,.05,1500,.05)},roar(){tone(95,'sawtooth',.9,.4,48);nz(.9,.5,300,.6,110,0,'lowpass')},slam(){tone(80,'sine',.5,.7,28);nz(.35,.8,350,.6,70,0,'lowpass')}};
-/* 原創背景音樂：0 = 休止，數字為 MIDI 音高 */
-const TRK={field:{bpm:104,lead:[76,0,79,0,81,0,79,76,74,0,72,74,76,0,0,0, 69,0,72,0,74,0,76,72,74,0,0,0,67,0,0,0, 76,0,79,0,84,0,83,79,81,0,79,76,77,0,0,0, 74,0,76,77,79,0,74,0,72,0,0,0,0,0,0,0],
- bass:[48,55,52,55,48,55,52,55,45,52,48,52,45,52,48,52,41,48,45,48,43,50,47,50,48,55,52,55,43,50,47,50,48,55,52,55,40,47,43,47,41,48,45,48,41,48,45,48,43,50,47,50,43,50,47,50,48,55,52,55,48,55,52,55]},
- boss:{bpm:150,lead:[69,0,69,72,0,71,69,0,68,0,69,71,0,64,0,0, 69,0,69,72,0,74,76,0,77,0,76,74,0,71,0,0, 81,0,0,80,81,0,76,0,77,0,0,76,74,0,71,0, 72,0,71,69,68,0,71,0,69,0,0,0,69,0,68,0],
- bass:[45,45,57,45,45,45,57,45,40,40,52,40,40,40,52,40,45,45,57,45,45,45,57,45,41,41,53,41,40,40,52,40,45,45,57,45,45,45,57,45,41,41,53,41,38,38,50,38,45,45,57,45,40,40,52,40,45,45,57,45,45,45,40,40]}};
-/* 各地圖配樂：把主旋律換成不同調式、速度與音色 */
-const MODE={2:[{4:3,9:8,11:10},-3,88,'triangle'],3:[{2:1,9:8,11:10},2,112,'triangle'],4:[{4:3,9:8,11:10},-8,92,'square'],5:[{4:3,9:8},-5,84,'square'],6:[{2:1,4:3,9:8,11:10},-7,98,'square'],7:[{5:6,11:11},4,80,'sine'],8:[{},7,120,'triangle'],9:[{4:3,9:8,11:10},0,132,'triangle'],10:[{},12,138,'triangle'],11:[{2:1,9:8,11:10},-9,124,'square'],12:[{4:3,5:6,9:8,11:10},-4,116,'square']};
-for(const k in MODE){const[mp,tr,bpm,w]=MODE[k],f=n=>n?n-n%12+(mp[n%12]??n%12)+tr:0;TRK[k]={bpm,w,lead:TRK.field.lead.map(f),bass:TRK.field.bass.map(n=>f(n)+(tr<-4?12:0))}}
-let bgmT=0,bgmI=0,bgmK='field';
-function bgmTick(){if(!AC||!started||AC.state!=='running')return;const want=bossFight()?'boss':S.map===1?'field':String(S.map);if(want!==bgmK){bgmK=want;bgmI=0;bgmT=AC.currentTime+.05}
- if(bgmT<AC.currentTime)bgmT=AC.currentTime+.05;const T=TRK[bgmK],s=30/T.bpm,hz=m=>440*Math.pow(2,(m-69)/12);
- while(bgmT<AC.currentTime+.25){const d=bgmT-AC.currentTime,l=T.lead[bgmI],b=T.bass[bgmI];if(S.bgm){if(l){tone(hz(l),bgmK==='boss'?'square':T.w||'triangle',s*2.4,bgmK==='boss'||T.w==='square'?.15:.42,0,d,mBgm);tone(hz(l)*2,'sine',s*1.6,.09,0,d,mBgm)}if(b)tone(hz(b),'triangle',s*1.5,.34,0,d,mBgm)}
-  bgmI=(bgmI+1)%64;bgmT+=s}}
+/* ============ 原創背景音樂：6 種曲風，每張地圖每種曲風各 3 首輪播，全部由程式編曲 ============ */
+const BGS=[['冒險序章','清亮的旅行曲'],['星空漫步','鐘琴與回音'],['遠征戰歌','行進鼓與號角'],['海島假期','輕快的切分節奏'],['電子脈衝','復古電玩舞曲'],['月夜安眠','緩慢的搖籃曲']];
+/* 每張地圖的性格：主音、大小調、速度 */
+const BGMAP={1:[60,0,104],2:[57,1,90],3:[62,1,108],4:[55,1,94],5:[57,1,92],6:[60,1,100],7:[65,0,86],8:[67,0,116],9:[57,1,124],10:[65,0,128],11:[55,1,120],12:[59,1,112],boss:[57,1,150]};
+/* 曲風：速度倍率、主音色、主音量、伴奏、鼓、回音 */
+const BGST=[{k:1,w:'triangle',v:.36,ac:'up',dr:'soft',ec:0},{k:.84,w:'sine',v:.4,ac:'arp',dr:'',ec:.34},{k:1.06,w:'square',v:.11,ac:'pow',dr:'march',ec:0},{k:1.02,w:'triangle',v:.38,ac:'off',dr:'shake',ec:0},{k:1.14,w:'square',v:.1,ac:'pulse',dr:'four',ec:.22},{k:.72,w:'triangle',v:.32,ac:'arp',dr:'',ec:.2}];
+const bgRng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const SCL=[[0,2,4,5,7,9,11],[0,2,3,5,7,8,10]],bgN=(root,mn,d)=>root+12*Math.floor(d/7)+SCL[mn][(d%7+7)%7];
+const bgWeek=()=>Math.floor((dayNo()+3)/7); /* 每週一 05:00 加 1 */
+const bgSongs={};
+/* 編曲：16 小節 A-A'-B-A'。重拍落在和弦音，其餘以級進為主，樂句結尾停在長音 */
+function bgSong(map,st,no){const wk=bgWeek(),key=wk+'/'+map+'/'+st+'/'+no;if(bgSongs[key])return bgSongs[key];const wr=bgRng(wk*104729+(map==='boss'?99:map)*31+5),mn=BGMAP[map][1],root=BGMAP[map][0]+Math.floor(wr()*5)-2,bpm=BGMAP[map][2]*(.94+wr()*.12),r=bgRng(wk*104729+(map==='boss'?99:map)*7919+st*613+no*131+17),pick=a=>a[Math.floor(r()*a.length)];
+ const PA=mn?[[0,5,2,6],[0,3,5,6],[0,6,5,6],[0,2,5,4]]:[[0,4,5,3],[0,5,3,4],[0,2,3,4],[0,3,0,4]],PB=mn?[[5,6,0,0],[3,0,5,6],[2,6,3,4]]:[[3,4,2,5],[5,3,0,4],[3,0,1,4]],pa=pick(PA),pb=pick(PB),slow=st===5||st===1;
+ const RH=slow?[[0,4],[0,3,4],[0,4,6],[0,2,4]]:[[0,2,3,4,6],[0,3,4,6],[0,2,4,5,6],[0,1,2,4,6],[0,3,6],[0,2,4,6,7]];
+ const phrase=(pr,hi,end)=>{const r1=pick(RH),r2=pick(RH),o=[];let p=hi?8:4,dir=r()<.5?1:-1;for(let b=0;b<4;b++){const ch=pr[b],tones=[];for(let k=-7;k<15;k+=7)for(const q of[0,2,4])tones.push(ch+q+k);const rh=b===3?[0,2,4]:b%2?r2:r1,bar=Array(8).fill(null);rh.forEach((s,i)=>{let n;if(s%4===0||b===3){const near=tones.filter(x=>x>=0&&x<=12).sort((a,c)=>Math.abs(a-p)-Math.abs(c-p));n=near[Math.min(near.length-1,i&&near[0]===p?1:0)]}else{if(r()<.28)dir=-dir;n=p+dir*(r()<.82?1:2)}if(n>11){n=10;dir=-1}if(n<1){n=2;dir=1}p=n;bar[s]=n});
+   if(b===3){const last=end?(Math.abs(p-7)<4?7:p>3?7:0):tones.filter(x=>x>=1&&x<=11).sort((a,c)=>Math.abs(a-p)-Math.abs(c-p))[0];bar[4]=last;p=last}o.push(...bar)}return o};
+ const A=phrase(pa,0,0),A2=A.slice(0,24).concat(phrase(pa,0,1).slice(24)),B=phrase(pb,1,0),lead=[...A,...A2,...B,...A2].map(d=>d===null?0:bgN(root+12,mn,d)),ch=[...pa,...pa,...pb,...pa];ch[7]=ch[15]=0;
+ /* 收尾小節用主和弦，旋律也改成主音，避免跟伴奏打架 */
+ const cad=pick([[4,2,0],[2,1,0],[4,1,0],[4,6,7]]);for(const b of[7,15])for(let i=0;i<8;i++){const k=[0,2,4].indexOf(i);lead[b*8+i]=k<0?0:bgN(root+12,mn,cad[k])}
+ if(Math.max(...lead)>86)for(let i=0;i<128;i++)if(lead[i])lead[i]-=12; /* 太高會刺耳，整首降八度 */
+ return bgSongs[key]={bpm:Math.min(165,bpm*(map==='boss'?1:BGST[st].k)*(1+no*.03)),lead,ch,root,mn}}
+/* 發一個音：ctx、輸出、時間、頻率、音色、長度、音量 */
+function bgTone(c,out,t,f,w,du,v){const o=c.createOscillator(),g=c.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+du);o.connect(g);g.connect(out);o.start(t);o.stop(t+du+.03)}
+function bgHit(c,out,t,k,buf){if(k==='k'){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(out);o.start(t);o.stop(t+.2);return}
+ const s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain(),h=k==='h';s.buffer=buf;b.type=h?'highpass':'bandpass';b.frequency.value=h?7000:1900;g.gain.setValueAtTime(h?.09:.24,t);g.gain.exponentialRampToValueAtTime(.001,t+(h?.05:.13));s.connect(b);b.connect(g);g.connect(out);s.start(t,(t*.37)%.7);s.stop(t+.16)}
+/* 播一格（八分音符） */
+function bgStep(c,out,buf,g,st,i,t,boss){const s=30/g.bpm,hz=m=>440*Math.pow(2,(m-69)/12),z=BGST[st],bar=i>>3,q=i%8,ch=g.ch[bar],low=g.root-12,N=d=>bgN(low,g.mn,ch+d),n=g.lead[i],ac=boss?'pow':z.ac,dr=boss?'march':z.dr,w=boss?'square':z.w,v=boss?.13:z.v;
+ if(n){let len=1;while(len<5&&q+len<8&&!g.lead[i+len])len++;const du=s*Math.min(4,len+.7);bgTone(c,out,t,hz(n),w,du,v);bgTone(c,out,t,hz(n+12),'sine',du*.7,v*(w==='square'?.5:.2));if(z.ec&&!boss){bgTone(c,out,t+s*1.5,hz(n),'sine',du*.8,v*z.ec*(w==='square'?1.6:1));bgTone(c,out,t+s*3,hz(n),'sine',du*.7,v*z.ec*.4)}}
+ const T=(d,du,v2,w2='triangle',o=0)=>bgTone(c,out,t,hz(N(d)+o),w2,s*du,v2);
+ if(ac==='up'){if(q%2===0)T([0,2,4,2][q/2],1.6,.3)}
+ else if(ac==='arp'){if(q===0)T(0,7,.3);T([0,4,7,9,11,9,7,4][q],2.2,.11,'sine',12)}
+ else if(ac==='pow'){if(q%2===0||q===3)T(0,1.1,.3);if(q===0||q===4)T(4,1.6,.12,'sawtooth')}
+ else if(ac==='off'){if(q===0||q===3||q===6)T(q===6?4:0,1.3,.32);if(q%2)for(const d of[7,9,11])T(d,.5,.075,'triangle')}
+ else if(ac==='pulse'){T(0,.8,.26,'triangle',q%2?12:0);if(q%2===0)T([7,9,11,9][q/2],.9,.05,'sawtooth')}
+ const H=k=>bgHit(c,out,t,k,buf);
+ if(dr==='soft'){if(q===0)H('k');if(q===4)H('s');}else if(dr==='march'){if(q===0||q===4||q===5)H('k');if(q===2||q===6||q===7&&bar%4===3)H('s')}else if(dr==='shake'){H('h');if(q===0||q===5)H('k')}else if(dr==='four'){if(q%2===0)H('k');else H('h');if(q===2||q===6)H('s')}}
+/* 自動模式：每週換一種曲風，轉生也會換 */
+const bgStyle=()=>{const v=S.bgs;return Number.isInteger(v)&&v>=0&&v<BGS.length?v:((S.reb|0)+bgWeek())%BGS.length};
+let bgmT=0,bgmI=0,bgmK='',bgNo=0,bgG=null;
+function bgmTick(){if(!AC||!started||AC.state!=='running'||!nBuf)return;const boss=!!bossFight(),st=bgStyle(),k=bgWeek()+'/'+(boss?'boss':S.map)+'/'+st;
+ if(k!==bgmK){bgmK=k;bgmI=0;bgNo=boss?(bgNo+1)%3:0;bgG=null;bgmT=AC.currentTime+.05}
+ if(!bgG)bgG=bgSong(boss?'boss':S.map,st,bgNo);if(bgmT<AC.currentTime)bgmT=AC.currentTime+.05;
+ while(bgmT<AC.currentTime+.25){if(S.bgm)bgStep(AC,mBgm,nBuf,bgG,st,bgmI,bgmT,boss);bgmT+=30/bgG.bpm;if(++bgmI>=128){bgmI=0;bgNo=(bgNo+1)%3;bgG=bgSong(boss?'boss':S.map,st,bgNo)}}}
+function bgNext(){bgNo=(bgNo+1)%3;bgmI=0;bgG=null}
+const bgSet=()=>`<div class="row"><div class="t"><b>曲風：${BGS[bgStyle()][0]}</b><small>${BGS[bgStyle()][1]}，第 ${bgNo+1}／3 首。</small><small>每週一早上 5 點自動換一批新曲。選「自動」的話，曲風也會每週輪換。</small></div>${btn('bgn','⏭ 下一首','',!S.bgm)}</div><div class="a" style="flex-wrap:wrap;margin:8px 0">${btn('bgs:-1','自動',S.bgs>=0?'':'g')}${BGS.map((b,i)=>btn('bgs:'+i,b[0],S.bgs===i?'g':'')).join('')}</div>`;
 setInterval(bgmTick,90);
 
 /* ============ 地圖資料 ============ */
@@ -1467,7 +1499,7 @@ const V={
   if(is2())return V.temple();
   if(S.job!=='novice')return`<div class="job" style="max-width:260px;margin:0 auto"><img src="${icon('hero:'+S.job)}" alt=""><b>${JOBS[S.job].name}</b><p>${JOBS[S.job].desc}</p><p class="mut">職階 Lv.${S.jlv} / ${jMax()}</p></div><p class="mut" style="text-align:center;margin-top:12px">你已經走上自己的道路。想體驗其他職業，可到「設定」重置存檔。</p>`;
   const ok=S.jlv>=10;return`<h3>${ok?'選擇你的職業（轉職後無法更改）':`職業等級達到 10 即可轉職（目前 ${S.jlv}）`}</h3><div class="jobs">${['sword','mage','archer'].map(j=>`<div class="job"><img src="${icon('hero:'+j)}" alt=""><b>${JOBS[j].name}</b><p>${JOBS[j].desc}</p><p class="mut">${SKILLS[j].map(s=>`<b style="font-size:12px">${s.n}</b>：${s.d}`).join('<br>')}</p>${cf('job:'+j,'轉職','確定成為'+JOBS[j].name+'？','g',!ok)}</div>`).join('')}</div><p class="mut" style="margin-top:10px">轉職贈送職業武器，並退還所有素質點供你重新分配。</p>`},
- set(){return`${document.body.classList.contains('touch')?`<h3>手機介面</h3><div class="row"><div class="t"><b>精簡介面</b><p>縮小狀態列、小地圖與傷害貢獻，選單收進 ☰。平板維持完整介面。</p></div>${btn('uif',S.uiFull?'已關閉':'開啟中',S.uiFull?'':'g')}</div>`:''}<h3>視野</h3><div class="row"><div class="t"><b>畫面遠近</b><p>越遠看到的範圍越大。手機也可以按右上角 🔍 切換。</p></div><div class="a">${ZMN.map((n,i)=>btn('zoom:'+i,n,zmLv()===i?'g':'')).join('')}</div></div><h3>聲音</h3><div class="row"><div class="t"><b>音效</b></div>${btn('sfx',S.sfx?'開啟中':'已關閉',S.sfx?'g':'')}</div><div class="row"><div class="t"><b>背景音樂</b></div>${btn('bgm',S.bgm?'開啟中':'已關閉',S.bgm?'g':'')}</div>
+ set(){return`${document.body.classList.contains('touch')?`<h3>手機介面</h3><div class="row"><div class="t"><b>精簡介面</b><p>縮小狀態列、小地圖與傷害貢獻，選單收進 ☰。平板維持完整介面。</p></div>${btn('uif',S.uiFull?'已關閉':'開啟中',S.uiFull?'':'g')}</div>`:''}<h3>視野</h3><div class="row"><div class="t"><b>畫面遠近</b><p>越遠看到的範圍越大。手機也可以按右上角 🔍 切換。</p></div><div class="a">${ZMN.map((n,i)=>btn('zoom:'+i,n,zmLv()===i?'g':'')).join('')}</div></div><h3>聲音</h3><div class="row"><div class="t"><b>音效</b></div>${btn('sfx',S.sfx?'開啟中':'已關閉',S.sfx?'g':'')}</div><div class="row"><div class="t"><b>背景音樂</b></div>${btn('bgm',S.bgm?'開啟中':'已關閉',S.bgm?'g':'')}</div>${bgSet()}
   <h3>操作說明</h3><p><b>電腦</b>：WASD／方向鍵移動，點地面走路，點魔物追擊。1～4 施放快捷欄技能，Q／E 喝水，空白鍵攻擊最近魔物，F 自動狩獵。C 素質、I 背包、R 找鐵匠、B 找商人、K 卡片、L 技能、J 找轉職導師、M 世界地圖、Esc 關閉。</p><p><b>手機</b>：左下搖桿移動，點魔物追擊，右下按鈕攻擊與施放技能。</p><p>點小地圖可直接走過去。待在橘林村或營地會快速回血，魔物不會追進來。</p><p>一般魔物盯上你之後會追遍整張地圖，逃進安全區才會放棄。頭目離開自己的地盤太遠就會返回並回血。</p><p>自動狩獵會優先打最近的魔物（不看等級）、撿寶、喝水，但不會主動挑戰頭目與稀有王。</p><p>「世界地圖」用來查看各地圖的等級與魔物。要傳送請找每張地圖安全區裡的傳送師露米，或走藍色傳送陣到相鄰地圖。</p>
   <h3>華麗轉生</h3><p>二轉角色達到等級 150、職階 99 後，可以找轉職導師賽勒斯轉生為山嶽守護者、銀河賢者或星羽神弓，次數不限。轉生會回到 Lv.1，第一次轉生後，升級所需經驗是原本的 20 倍以上，之後每多轉一次再變 3 倍。地圖也要重新達到等級才能進入，門檻看「地圖」分頁。天賦點也會遞增：第 1 次 5 點、第 2 次 10 點、第 3 次 15 點，依此類推。</p><h3>穿戴等級</h3><p>五階以上的武器防具、來自 Lv.50 以上魔物的稀有配件、所有星輝神裝，都要等級 50 才能穿。三把專屬神兵要轉生後等級 80。</p><h3>星輝神裝</h3><p>任何掉落的裝備都有 3% 機率變異成星輝神裝：基礎數值 1.8 倍，並附帶一條強力被動。看到赤紅色光柱就快去撿。</p><h3>屬性相剋</h3><p>火剋地、不死；水剋火；風剋水；聖剋暗、不死。打中弱點傷害 1.5 倍。烈焰迴旋與連珠火彈是火屬性，霜環是水屬性，普攻與其他技能可用商店的屬性卷軸改變屬性。</p><h3>稀有王與墓碑</h3><p>每 5 分鐘會有一隻稀有王隨機出現在某張地圖，有 12% 機率掉專屬頭飾，位置看全頻廣播或世界地圖。頭目倒下後會留下墓碑，用真實時間倒數重生，關掉網頁也會繼續。</p><h3>搶頭目與反射護盾</h3><p>地圖九之後的頭目和稀有王，會有 1～2 名 AI 玩家來搶。傷害最高，或打出最後一擊，才算奪得並拿到寶物。AI 的強度會跟著你的實際秒傷調整，他們也會被紅圈、頭目招式和反射護盾打傷，倒下後 6 秒才復活，這段時間沒有輸出。</p><p>地圖十～十二的頭目會張開紅色反射護盾 5 秒，這時用同類型攻擊會反傷自己。點地面走開就能停手。</p><h3>王的控場抗性</h3><p>頭目與稀有王只會被暈眩或冰凍 0.3 秒，之後 1 秒免疫，緩速效果也很弱。一般魔物不受影響。</p><h3>紅色預警圈</h3><p>看到紅圈就離開。「靠近牠才安全」的環狀大招則要貼到頭目身邊。在地圖九之後被紅圈打中還會「重傷」5 秒，補血效果只剩 25%。終局頭目的紅圈會扣最大 HP 的固定比例，防禦再高也擋不住。</p><h3>紀錄</h3><p>擊敗魔物 ${fmt(S.kills)} 隻，頭目${S.mvp} 次</p><h3>每日戰鬥時長</h3><p>每天 300 分鐘，台灣時間凌晨 5 點補充，沒用完可以累積到 600 分鐘。只有打怪或自動狩獵時才會扣。用完後，一般魔物不給經驗和掉落物，頭目與稀有王只剩 10%。</p><h3>帳號</h3><p>${esc(MY.n)}　UID ${MY.c}</p><p class="mut">進度會自動存到雲端。上次存檔：${NET.lastOk()?new Date(NET.lastOk()).toLocaleTimeString('zh-TW'):'尚未'}</p><div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap">${btn('cloud','☁️ 立即存檔','g')}${btn('rel','🔄 重新載入最新版本')}${cf('out','登出','確定登出？')}${cf('wipe','🗑️ 刪除角色','要刪除角色？')}</div><p class="mut">名字打錯可以刪除角色重新建立。等級和物品會全部消失。</p><h3>加到主畫面</h3><p>按瀏覽器的分享按鈕，選「加入主畫面」，用同一個 Google 帳號登入就能接著玩。</p>`}};
 /* ============ 新介面：技能書、轉生聖殿、卡片圖鑑、連戰競速 ============ */
@@ -1534,7 +1566,7 @@ function act(s){if(s[0]==='?'){armed=s.slice(1);SND.click();draw();return}if(s[0
  if(a==='guide'){const n=NPCS.find(q=>q.tab==='map');closeWin();if(n&&!P.dead){P.target=null;P.queued=-1;P.npc=n;P.goal={x:n.x,y:n.y+34};log('正在走向傳送師露米…（移動或點地面可取消）','#bfe8ff')}return}
  if(a==='enc'){const e=ENC.find(q=>q[0]===b);if(e&&S.zeny>=e[1]){S.zeny-=e[1];S.enc={el:b,t:S.enc.el===b?Math.min(1800,S.enc.t+300):300};SND.ench();log(`武器附上了${EL[b][0]}屬性！`,'#bfe8ff');burst(P.x,P.y,30,16,[EL[b][1],'#fff'],80,-60,3)}}
  if(a==='job'&&S.job==='novice'&&S.jlv>=10&&JOBS[b]){S.job=b;S.jlv=1;S.jexp=0;respec();const u=S.nu++;S.items.push({u,id:JOBW[b],r:0,c:[],bd:1});S.eq.w=u;P.cds={};S.hot=defHot();P.target=null;P.queued=-1;calc();P.hp=D.hpM;P.sp=D.spM;buildHot();SND.job();lvFx('#8fe3ff');lvFx('#ffe27a');shake=6;banner(`轉職成功！${JOBS[b].name}`,'素質點已退還，記得重新配點');log(`你成為了 ${JOBS[b].name}！`,'#ffe27a');tab='stat'}
- if(a==='uif'){S.uiFull=S.uiFull?0:1;uiMode();save()}if(a==='sfx'||a==='bgm'){S[a]=!S[a];setVol()}
+ if(a==='uif'){S.uiFull=S.uiFull?0:1;uiMode();save()}if(a==='sfx'||a==='bgm'){S[a]=!S[a];setVol()}if(a==='bgs'){S.bgs=+b;bgNo=0}if(a==='bgn')bgNext();
  const back=stripCards();if(back){log(`換下的裝備退回 ${back} 張卡片，到「卡片」鑲嵌到新裝備吧！`,'#ffe27a')}
  calc();save();draw()}
 function respec(){for(const k in S.st)S.st[k]=1;S.pts=totalPts()}
