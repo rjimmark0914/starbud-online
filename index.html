@@ -275,11 +275,11 @@ const JOBS={
  novice:{name:'見習旅人',hp:1,sp:1,aps:1,range:44,desc:'剛踏上旅途的冒險者。',pal:{hair:'#a8683c',body:'#e9d5ac',trim:'#8b5e3c',leg:'#7a5a48',boot:'#5b3b2a'}},
  sword:{name:'劍衛',hp:1.5,sp:.8,aps:1.05,range:50,desc:'高血量近戰。STR 與 VIT 讓你站得穩、砍得痛。',pal:{hair:'#c9482f',body:'#d9574a',trim:'#f3d27a',leg:'#5c6480',boot:'#3f4560'}},
  mage:{name:'星術士',hp:.85,sp:1.5,aps:.85,range:230,desc:'遠程高爆發。INT 提升魔攻，普攻也是魔法彈。',pal:{hair:'#7f6bd6',body:'#5a62c4',trim:'#f0c85a',leg:'#e8e0f4',boot:'#3a3470'}},
- archer:{name:'風弓手',hp:1.1,sp:1,aps:1.3,range:310,desc:'超遠射程與高攻速。AGI 點高就是一挺機關槍。',pal:{hair:'#e3b04b',body:'#4f9a5b',trim:'#e8d9a0',leg:'#8a6a45',boot:'#5b4128'}},
+ archer:{name:'風弓手',hp:1.1,sp:1,aps:1.3,range:310,desc:'超遠射程與高攻速。AGI 點高就是一挺機關槍。',pal:{hair:'#f0a09a',body:'#4f9a5b',trim:'#e8d9a0',leg:'#8a6a45',boot:'#5b4128'}},
  /* 二轉：from=一轉系別 atkM=攻擊倍率 all=全素質加成 spd=移速倍率 */
  rk:{name:'岩羊騎兵',from:'sword',hp:2.3,sp:1.3,aps:1.2,range:58,atkM:1.6,all:20,spd:1.4,desc:'騎著長毛岩羊衝過戰場。血量最厚、移動最快。',pal:{hair:'#c9482f',body:'#3f62b8',trim:'#ffd35c',leg:'#aab6cc',boot:'#6a7690'}},
  wz:{name:'星象師',from:'mage',hp:1.25,sp:2.2,aps:1.05,range:255,atkM:1.7,all:20,spd:1.05,desc:'身披紫金法袍，以寒冰與星石改寫地形。',pal:{hair:'#d8d0f4',body:'#5b2f9a',trim:'#ffcf45',leg:'#e8e0f4',boot:'#3a1f60'}},
- ht:{name:'夜羽遊俠',from:'archer',hp:1.6,sp:1.4,aps:1.55,range:340,atkM:1.55,all:20,spd:1.12,desc:'與小貓頭鷹結伴的遊俠，普攻暴擊時貓頭鷹會自動出擊。',pal:{hair:'#e3b04b',body:'#8a5a34',trim:'#e8d9a0',leg:'#5a6a45',boot:'#4b3524'}}};
+ ht:{name:'夜羽遊俠',from:'archer',hp:1.6,sp:1.4,aps:1.55,range:340,atkM:1.55,all:20,spd:1.12,desc:'與小貓頭鷹結伴的遊俠，普攻暴擊時貓頭鷹會自動出擊。',pal:{hair:'#f0a09a',body:'#8a5a34',trim:'#e8d9a0',leg:'#5a6a45',boot:'#4b3524'}}};
 const NEXT={sword:'rk',mage:'wz',archer:'ht'},J1=()=>JOBS[S.job].from||S.job,is2=()=>!!JOBS[S.job].from,canAdv=()=>!!NEXT[S.job]&&(S.jlv>=40||S.base>=50),is3=()=>is2()&&S.reb>0,canReb=()=>is2()&&S.base>=SMAX&&S.jlv>=99,jobN=()=>(is3()?JX:JOBS)[S.job].name;
 const SK2={rk:[{n:'五連突',ic:'pierce',sp:22,cd:2.2,range:64,d:'以騎槍般的速度連續突刺 5 次'},{n:'破浪劍氣',ic:'wave',sp:34,cd:4.5,range:170,self:1,d:'揮出巨大劍氣，重創並擊退周圍所有敵人'}],
  wz:[{n:'極寒風暴',ic:'bliz',sp:46,cd:7,range:290,d:'大範圍冰風暴持續 3 秒，不斷冰凍敵人（水屬性）'},{n:'七星墜落',ic:'meteor',sp:56,cd:6,range:300,d:'召喚 7 顆巨型隕石轟炸目標區域（火屬性）'}],
@@ -425,12 +425,18 @@ const DEXK=Object.keys(EQ),DEXB=[[.25,10],[.5,25],[.75,50],[1,100]],dexN=()=>DEX
 /* 會張開反射護盾的頭目*/
 for(const k of['stormk','ifrit','thana'])MON[k].refl=1;
 
+const CB={slime:{hp:60},bunny:{agi:2,spd:3},wolf:{crit:3},tree:{def:6,vit:2},zombie:{hp:180},ghost:{sp:60},mooncat:{agi:4,spd:5},dwolf:{critD:6},mummy:{hit:8},fox:{agi:3,flee:5},pharaoh:{drain:1},orc:{str:4},orcarc:{dex:4},orcz:{def:10},orchero:{red:5},
+ ronin:{aspd:4},imp:{int:4,spk:5},knight:{boss:6},goat:{atkP:8},gsword:{crit:3,critD:8},bknight:{met:1},mermaid:{hp:500,sp:100},poseidon:{cdr:8,all:5},seraph:{all:3,atkP:4},doom:{drain:2,fin:10},
+ box:{critD:10},clockm:{flee:6,hp:600},timek:{apsC:.5,aspd:6,all:6},gift:{hp:900,def:12},toy:{crit:3,aspd:3},stormk:{hp:1500,def:25,red:3},fimp:{atkP:6},golem:{def:20,red:2},ifrit:{atkP:12,critD:15},gene:{atkP:6,all:3},snipe:{critD:12,crit:2},thana:{fin:15,boss:10},
+ kslime:{hp:200,vit:4},angel:{hp:1000,all:6,red:2},ghosty:{flee:8,spd:4,all:4},devil:{atkP:10,fin:5}};for(const k in CB)CARDS[k].b=CB[k];
+/* 卡片下修後，中後期魔物的血量與攻擊同步調整 [HP, 攻擊] */
+for(const q of'orc 3400 142|orcarc 3100 138|orcz 5000 172|orchero 205000 245|ronin 6200 200|imp 5500 188|knight 10800 245|goat 410000 320|gsword 58000 720|bknight 3.6e6 1000|mermaid 120000 740|poseidon 8e6 1100|seraph 290000 1080|doom 2.4e7 1600|box 2.1e6 3900|clockm 2.4e6 4300|timek 4e8 6300|gift 2.4e6 4400|toy 2.2e6 4200|stormk 4.5e8 6900|fimp 2.3e6 4700|golem 3.8e6 6100|ifrit 5.2e8 7600|gene 3.2e6 5800|snipe 2.8e6 5300|thana 7e8 9200'.split('|')){const[k,h,a]=q.split(' ');MON[k].hp=+h;MON[k].atk=+a}
 const CAP={crit:'',red:60,cdr:70,spd:120,drain:40};
 const CL={hp:['最大 HP +'],sp:['最大 SP +'],crit:['暴擊率 +','%'],critD:['暴擊傷害 +','%'],agi:['AGI +'],str:['STR +'],vit:['VIT +'],int:['INT +'],dex:['DEX +'],def:['防禦 +'],hit:['命中率 +'],flee:['迴避 +'],spd:['移動速度 +','%'],atkP:['物攻與魔攻 +','%'],drain:['吸血 ','%'],red:['受到的傷害 -','%'],aspd:['攻擊速度 +','%'],spk:['擊殺回復 SP '],boss:['對 頭目傷害 +','%'],cdr:['技能冷卻時間 -','%'],apsC:['攻速上限 +',' 次/秒'],cdrC:['冷卻縮減上限 +','%'],all:['全素質 +'],fin:['最終傷害 +','%'],met:['普攻 15% 機率觸發全畫面七星墜落（威力 ×',')']};
 /* 每張卡片各自有星等：'goat' 是 ★1，'goat@3' 是 ★3。S.cards 存 ★1 張數，S.up 存升過星的張數 */
-const ck=id=>id.split('@')[0],starOf=id=>clamp(+id.split('@')[1]||1,1,5),starX=id=>1<<(starOf(id)-1),mkC=(k,n)=>n>1?k+'@'+n:k;
+const ck=id=>id.split('@')[0],starOf=id=>clamp(+id.split('@')[1]||1,1,5),starX=id=>(starOf(id)+1)/2,rd1=v=>Math.round(v*10)/10,cdLive=()=>{const n={};return SL.flatMap(s=>{const i=eqd(s);return i?i.c:[]}).sort((a,b)=>starOf(b)-starOf(a)).map(id=>{const k=ck(id);n[k]=(n[k]||0)+1;return[id,starX(id)*(n[k]>1?.5:1)]})},mkC=(k,n)=>n>1?k+'@'+n:k;
 const bagN=id=>(starOf(id)>1?S.up:S.cards)[id]||0,bagAdd=(id,n)=>{const o=starOf(id)>1?S.up:S.cards;o[id]=(o[id]||0)+n;if(o[id]<=0)delete o[id]};
-const cardT=(id,st)=>{const x=1<<((st||starOf(id))-1);return Object.entries(CARDS[ck(id)].b).map(([a,v])=>CL[a][0]+fmt(v*x)+(CL[a][1]||'')).join('、')};
+const cardT=(id,st)=>{const x=((st||starOf(id))+1)/2;return Object.entries(CARDS[ck(id)].b).map(([a,v])=>CL[a][0]+(v*x<1e3?rd1(v*x):fmt(Math.round(v*x)))+(CL[a][1]||'')).join('、')};
 const cardN=id=>CARDS[ck(id)].n+(starOf(id)>1?' ★'+starOf(id):'');
 /* 卡片：已鑲嵌數、同名升星所需、分解精華 */
 /* 沒穿在身上的裝備不留卡片，全部退回卡片背包 */
@@ -487,7 +493,7 @@ let D={};
 function markDex(id){const o=dexBonus();S.dex[id]=1;if(!started)return;log(`圖鑑新增：${EQ[id].n}（${dexN()}/${DEXK.length}）`,'#8fe3ff');if(dexBonus()>o){SND.job();shout(`圖鑑達成！全素質永久加成提升到 +${dexBonus()}`,'gold')}}
 function calc(){
  const J=(is3()?JX:JOBS)[S.job],b={hp:0,crit:0,agi:0,str:0,vit:0,int:0,dex:0,def:0,spd:0,atkP:0,sp:0,hit:0,critD:0,flee:0,drain:0,red:0,aspd:0,spk:0,boss:0,cdr:0,apsC:0,cdrC:0,all:0,fin:0,met:0},add=(o,x=1)=>{for(const k in o)b[k]+=o[k]*x};let awk=0;const pr={};
- for(const s of SL){const i=eqd(s);if(!i)continue;if(EQ[i.id].b)add(EQ[i.id].b,i.p?PRX:1);if(i.p){pr[i.p]=(pr[i.p]||0)+1;add(PRM[i.p].b)}(i.e||[]).forEach(e=>{if(e)add({[e.k]:e.v})});i.c.forEach(k=>{add(CARDS[ck(k)].b,starX(k));if(starOf(k)>=5)awk++})}
+ for(const s of SL){const i=eqd(s);if(!i)continue;if(EQ[i.id].b)add(EQ[i.id].b,i.p?PRX:1);if(i.p){pr[i.p]=(pr[i.p]||0)+1;add(PRM[i.p].b)}(i.e||[]).forEach(e=>{if(e)add({[e.k]:e.v})});}for(const[id,x]of cdLive()){add(CARDS[ck(id)].b,x);if(starOf(id)>=5)awk++}
  for(const i of S.items)if(!S.dex[i.id])markDex(i.id);markCdx();S.dxm=dexBonus();const cx=cdxB();b.all+=(J.all||0)+S.perm*3+S.dxm+cx.all;b.atkP+=cx.atkP;b.fin+=cx.fin;for(const k in S.st)b[k]+=b.all;b.red=Math.min(CAP.red,b.red);b.cdr=Math.min(CAP.cdr+Math.min(20,b.cdrC),b.cdr);b.spd=Math.min(CAP.spd,b.spd);b.drain=Math.min(CAP.drain,b.drain);
  const st={};for(const k in S.st)st[k]=S.st[k]+b[k];
  const w=eqd('w'),a=eqd('a'),W=w?EQ[w.id]:{ty:'fist',tier:1,atk:2},bow=W.ty==='bow';
@@ -807,37 +813,101 @@ function drawHat(c,id,job,back){c.lineWidth=1.8;c.strokeStyle=INK;if(HATX[id]){H
  if(job==='sword'){c.beginPath();c.arc(0,-1,15.6,Math.PI*1.02,-.06);c.quadraticCurveTo(0,-9,-15.6,-1.6);c.closePath();c.fillStyle='#b9c4d6';c.fill();c.stroke();c.beginPath();c.arc(-3,-5,9,Math.PI*1.1,Math.PI*1.5);c.strokeStyle='#fff';c.lineWidth=2;c.stroke();c.strokeStyle=INK;c.lineWidth=1.8;c.beginPath();c.moveTo(0,-16);c.quadraticCurveTo(-4,-28,-18,-23);c.quadraticCurveTo(-11,-20,-7,-13);c.fillStyle='#e3463c';c.fill();c.stroke();if(!back){el(c,3,-9.5,2.6,2.6,'#ffd35c',INK)}}
  if(job==='mage'){c.beginPath();c.moveTo(-11,-8);c.quadraticCurveTo(-7,-26,-13,-37);c.quadraticCurveTo(7,-30,12,-8);c.closePath();c.fillStyle='#4a4fb4';c.fill();c.stroke();el(c,0,-8,20,5.6,'#5d64cf',INK);c.fillStyle='#f0c85a';c.beginPath();c.moveTo(-10,-11);c.quadraticCurveTo(0,-7,11.4,-11);c.lineTo(10.6,-15);c.quadraticCurveTo(0,-11,-9.4,-15);c.fill();el(c,-13,-37,2.8,2.8,'#ffe27a',INK)}
  if(job==='archer'){c.beginPath();c.moveTo(-16,-5);c.quadraticCurveTo(-13,-20,2,-20);c.quadraticCurveTo(13,-18,21,-5);c.quadraticCurveTo(2,-11,-16,-5);c.fillStyle='#3f8350';c.fill();c.stroke();c.beginPath();c.moveTo(-8,-13);c.quadraticCurveTo(-20,-22,-20,-33);c.quadraticCurveTo(-8,-28,-4,-15);c.fillStyle='#ff7a5c';c.fill();c.stroke()}}
-function drawHero(c,o){const L=(o.r3?JX:JOBS)[o.job].pal,t=o.t||0,mv=o.moving,w=o.walk||0,sw=mv?Math.sin(w):0,bob=mv?-Math.abs(Math.cos(w))*2.4:Math.sin(t*2.6)*.7,a=o.atk==null?-1:o.atk,bk=o.back,jb=JOBS[o.job].from||o.job,mage=jb==='mage',ride=o.job==='rk'&&!o.dead;
- c.save();c.lineJoin=c.lineCap='round';c.lineWidth=1.8;c.strokeStyle=INK;if(o.flip)c.scale(-1,1);if(o.dead){c.translate(0,-8);c.rotate(-1.5)}
+/* 角色繪圖：Q 版比例、柔和輪廓、各職業專屬髮型與服裝（原點 = 腳底） */
+const HO='#4b3348',HK='#ffe6d2',HKS='#f6bfa6',shC={},sh2=(h,f)=>shC[h+f]||(shC[h+f]='#'+[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16);return Math.round(clamp(f<0?v*(1+f):v+(255-v)*f,0,255)).toString(16).padStart(2,'0')}).join(''));
+/* 平滑路徑：[x,y] 直線、[cx,cy,x,y] 二次、[a,b,c,d,x,y] 三次 */
+const pth=(c,p,f,s)=>{c.beginPath();c.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++){const q=p[i];q.length<3?c.lineTo(q[0],q[1]):q.length<5?c.quadraticCurveTo(...q):c.bezierCurveTo(...q)}if(f){c.closePath();c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.stroke()}};
+const HEYE={novice:['#5a3a2c','#c98a52'],sword:['#5a2230','#e8785a'],mage:['#33286e','#8f8cf4'],archer:['#1f4f42','#5fc79a'],rk:['#223a78','#6fa8f0'],wz:['#4a1f72','#c68cf4'],ht:['#5a3a14','#e8b04a']};
+function heroLeg(c,x,y,L,bc){const d=sh2(bc,-.22);
+ pth(c,[[x-3.1,-13],[x-3.2,-8,x-2.3,y-4.5],[x+2.5,y-4.5],[x+3.4,-8,x+3.2,-13]],L.leg,HO);
+ pth(c,[[x-3,y-6.6],[x-3.3,y-2,x-3.1,y-.9],[x-2.8,y+.5,x-1,y+.5],[x+3.4,y+.5],[x+6,y+.5,x+5.6,y-1.6],[x+5,y-3.6,x+2.9,y-4],[x+3,y-6.6]],bc,HO);
+ pth(c,[[x-2.8,y-.5],[x+5.2,y-.5]],0,d);pth(c,[[x-3.5,y-6.7],[x,y-5.6,x+3.5,y-6.7]],0,sh2(bc,.45))}
+function heroArm(c,x0,y0,x1,y1,f,cu,w){const a=Math.atan2(y1-y0,x1-x0),nx=-Math.sin(a),ny=Math.cos(a),h=w*.62;
+ pth(c,[[x0+nx*h,y0+ny*h],[(x0+x1)/2+nx*w*.8,(y0+y1)/2+ny*w*.8,x1+nx*w,y1+ny*w],[x1-nx*w,y1-ny*w],[(x0+x1)/2-nx*w*.9,(y0+y1)/2-ny*w*.9,x0-nx*h,y0-ny*h],[x0-Math.cos(a)*h*1.5,y0-Math.sin(a)*h*1.5,x0+nx*h,y0+ny*h]],f,HO);
+ c.lineWidth=1.7;pth(c,[[x1+nx*(w-.5)-Math.cos(a)*.9,y1+ny*(w-.5)-Math.sin(a)*.9],[x1-nx*(w-.5)-Math.cos(a)*.9,y1-ny*(w-.5)-Math.sin(a)*.9]],0,cu);c.lineWidth=1.4}
+/* 身後的頭髮 */
+function heroHairB(c,jb,j,H,sy,bk){const d=sh2(H,-.2);
+ if(jb==='mage'){const k=bk?0:1;pth(c,[[-13,-40],[-20,-28,-17-sy,-15],[-16.5-sy,-10,-13-sy*1.3,-7],[-11.5-sy,-10,-9-sy*.8,-11],[-7-sy,-7,-3.6-sy*.6,-7.5],[-2,-11,2,-11],[6+sy*.3,-7,9+sy*.4,-7.5],[11,-11,12.5+sy*.4,-9],[17.5+sy*.4,-20,15,-40]],k?d:H,HO)}
+ else if(jb==='sword'){if(j==='rk'||j==='sword'&&bk)pth(c,[[-9,-36],[-19,-36,-21-sy*1.6,-25],[-22.5-sy*2,-17,-17.5-sy*2.4,-11.5],[-17-sy*1.8,-17,-14-sy,-20],[-10,-25,-7,-27]],d,HO);else pth(c,[[-12,-38],[-18,-32,-17.5-sy*.5,-25],[-13,-26.5,-11.5,-22.5],[-8,-25,-4,-23],[-4,-32]],d,HO)}
+ else if(jb==='archer'){pth(c,[[-11,-38],[-17,-31,-14-sy*.4,-23],[-9,-22,-4,-24],[-2,-34]],d,HO)}
+ else pth(c,[[-13,-38],[-17.5,-29,-13.5-sy*.3,-22.5],[-8,-20.5,-4,-23],[-3,-34]],d,HO)}
+/* 臉部 */
+function heroFace(c,j,t,a,o){const E=HEYE[j],bl=(t%3.9)<.13;
+ pth(c,[[-14,-3],[-14.8,6.2,-8,12.9,1.2,13],[10.4,12.9,15.6,6.2,14.4,-3],[14,-15,-13.6,-15,-14,-3]],HK,HO);
+ pth(c,[[-13.4,-2],[-6,1.6,1,-.6],[8,1.2,13.8,-2],[12,-12,-11,-12,-13.4,-2]],HKS+'99');
+ for(const[x,w]of[[-8.6,3],[11.6,2.3]]){el(c,x,7.2,w,1.7,'#ff9a98aa');c.lineWidth=.8;pth(c,[[x-.9,7.9],[x-.2,6.5]],0,'#e8686c99');pth(c,[[x+.7,7.9],[x+1.4,6.5]],0,'#e8686c99')}
+ if(o.dead){c.lineWidth=1.7;for(const x of[-3.6,8]){pth(c,[[x-2.3,1],[x+2,3],[x-2.3,5]],0,HO)}el(c,2.4,9.2,1.7,1.2,'#b8505a',HO)}
+ else{for(const[x,s,w]of[[-3.7,-1,3],[7.9,1,2.75]]){
+   if(bl||j==='novice'&&o.smile){c.lineWidth=1.7;pth(c,[[x-2.8,3],[x,5.2,x+2.8,3]],0,HO)}
+   else{el(c,x,2.9,w,4.3,'#fffdfb');el(c,x+.15,3,w*.9,4.1,E[0]);el(c,x+.15,4.6,w*.72,2.3,E[1]);el(c,x+.1,3.2,w*.34,1.5,sh2(E[0],-.45));el(c,x-.95,.9,1.15,1.45,'#fff');el(c,x+1,5.3,.65,.75,'#ffffffdd');
+    c.lineWidth=1.9;pth(c,[[x-w-.1+(s<0?-.5:.3),1.2+(s<0?.5:0)],[x-w*.5,-2,x+.5,-1.9],[x+w*.9,-1.6,x+w+(s>0?.8:0),1+(s>0?.6:0)]],0,HO)}
+   c.lineWidth=1.1;pth(c,[[x-2.2,-4+(a>=0?s<0?-.6:.9:.4)],[x,-5-(a>=0?0:.5),x+2.2,-4+(a>=0?s<0?.9:-.6:.4)]],0,sh2(j==='wz'?'#8a7ab8':'#8a5a48',-.1))}
+  c.lineWidth=1.2;if(a>=0)pth(c,[[.6,7.9],[2.4,7.2,4.2,7.9],[4,10.8,2.4,10.9],[.8,10.8,.6,7.9]],'#c9505c','#8a3a44');else pth(c,[[.5,8.3],[1.4,9.6,2.4,8.7],[3.4,9.6,4.3,8.3]],0,'#a04a50')}
+ c.lineWidth=1.4}
+/* 瀏海與側髮 */
+function heroHairF(c,jb,j,H,sy){const l=sh2(H,.42),d=sh2(H,-.2);
+ if(jb==='sword')pth(c,[[-14.6,5],[-17.8,-4,-14,-11],[-8,-17.5,1,-16.8],[11,-17,15.4,-9],[17.4,-3,14.8,3.4],[13.6,-1,11.6,-4.4],[11,-1.4,9,.6],[7.6,-3.4,5.6,-5.2],[4,-1.4,.6,1],[.2,-3,-1.2,-5],[-3.6,-1.4,-7.8,0],[-8.4,-1.6,-8.6,-3.4],[-11.6,0,-11.4,3.6],[-13,5.4,-14.6,5]],H,HO);
+ else if(jb==='mage'){pth(c,[[-13.6,-9],[-8,-17.4,1,-16.8],[11,-17,15.2,-8],[16,-3,15.6,1],[14.4,8,15.6+sy*.3,15.5],[12.2,13.5,11.6,8],[11.6,1,10.8,-4],[7,-.9,2.8,-1],[-2,-.9,-6.6,-1.4],[-9.4,-1.6,-10.4,-3.6],[-11.8,2,-11.2,8],[-11.8,14,-15+sy*.3,17],[-17,8,-16,0],[-15.6,-5,-13.6,-9]],H,HO);c.lineWidth=1;for(const x of[-5,-.6,4,7.6])pth(c,[[x+.6,-8],[x,-4.6,x-.3,-1.6]],0,d);c.lineWidth=1.4}
+ else if(jb==='archer'){pth(c,[[-14.2,4],[-17,-5,-12.8,-11.6],[-7,-17.4,1,-16.8],[11,-17,15.2,-8.6],[17,-2,14.6,6],[13.4,3,12.6,-2],[11,-6,8,-7.6],[5.4,-1.6,-3,1.2],[-2.4,-1,-3,-3],[-6,.4,-10,1],[-11.2,4,-11.4,8],[-13.4,7.6,-14.2,4]],H,HO);c.lineWidth=1;pth(c,[[8,-7.6],[3,-3,-1.4,-1.8]],0,d);c.lineWidth=1.4}
+ else pth(c,[[-14.2,6],[-17.4,-4,-13.2,-11.2],[-7,-17.2,1,-16.6],[11,-16.8,15.2,-8.6],[17.2,-2,14.8,7],[12.4,3,11.8,-2.6],[9.4,-.6,6.8,-.4],[6,-2.6,5.8,-4.4],[3,-.4,-2,.2],[-2.8,-2,-2.6,-4],[-6,-.4,-9.6,-.2],[-11.4,3,-11.2,7.4],[-13,8.4,-14.2,6]],H,HO);
+ c.lineWidth=2.1;pth(c,[[-10,-8.6],[-6.5,-12.4,-2,-12.7]],0,l);pth(c,[[1,-12.7],[3.4,-12.6,5,-11.8]],0,l);c.lineWidth=1.4}
+/* 前胸垂落的辮子（弓系） */
+function heroBraid(c,H,tr,sy){for(let i=0;i<4;i++){const x=-11.6-i*.35-sy*i*.35,y=-25+i*3.7;el(c,x,y,3.1-i*.3,2.7,i%2?sh2(H,.14):H,HO)}const x=-13.2-sy*1.3;pth(c,[[x-2,-12.6],[x-2.4,-9,x-.6,-6.6],[x+2,-9,x+1.8,-12.6]],H,HO);c.lineWidth=2;pth(c,[[x-1.9,-12.5],[x+1.8,-12.5]],0,tr);c.lineWidth=1.4}
+function heroBody(c,jb,j,L,sw,bk,r3){const B=L.body,T1=L.trim,d=sh2(B,-.2),l=sh2(B,.22),w=sw*1.2;
+ if(jb==='mage'){pth(c,[[-5.2,-25],[-6.6,-19,-6.8,-15.5],[-9.4,-9,-11.8-w*.4,-3.4],[-8.6,-1.2,-5.6,-2.8],[-2.8,-.6,0,-2.2],[2.9,-.6,5.8,-2.8],[8.6,-1.2,11.6-w*.4,-3.6],[9.2,-9,6.6,-15.5],[6.6,-19,5.4,-25]],B,HO);
+  pth(c,[[-5.4,-13],[-7.6,-7,-8.6,-3],[-5.6,-2.8],[-4.2,-8,-3.4,-13]],d);if(!bk){pth(c,[[-1,-15],[-2.6,-8,-3,-1.6],[0,-2.2],[3.3,-1.4],[4.6,-8,3.6,-15]],L.leg,HO);c.lineWidth=1.5;pth(c,[[-1,-15],[-2.6,-8,-3,-2]],0,T1);pth(c,[[3.6,-15],[4.6,-8,3.3,-2]],0,T1)}
+  c.lineWidth=1.5;pth(c,[[-10.8-w*.4,-5],[-8,-3.4,-5.4,-4.7]],0,T1);pth(c,[[5.6,-4.7],[8,-3.4,10.6-w*.4,-5.2]],0,T1);c.lineWidth=1.4;
+  pth(c,[[-6.9,-16.6],[0,-14.6,6.8,-16.6],[7,-13.8],[0,-11.8,-7.1,-13.8]],T1,HO)}
+ else if(jb==='sword'){pth(c,[[-6.6,-15],[-8.4,-11,-9.4-w*.4,-7],[-5,-5,-3.2,-7],[0,-4.4,3.4,-7],[5.4,-5,9.4-w*.4,-7.2],[8.4,-11,6.6,-15]],d,HO);
+  pth(c,[[-5.4,-25],[-7.4,-20,-6.4,-14],[0,-12,6.4,-14],[7.6,-20,5.6,-25]],r3||j==='rk'?'#dfe6f2':'#cdd5e2',HO);pth(c,[[-5.9,-22],[-6.6,-18,-5.6,-14.4],[-3.4,-13.8],[-4.6,-18,-3.8,-23]],'#a9b4ca');
+  if(!bk){pth(c,[[-2,-14],[-2.6,-9,-2.2,-4.4],[.8,-3,3.8,-4.4],[4,-9,3.6,-14]],B,HO);c.lineWidth=1.4;pth(c,[[-1.8,-5.9],[.8,-4.6,3.5,-5.9]],0,T1);c.lineWidth=1.3;pth(c,[[2,-22],[2.4,-18,1.6,-14.4]],0,'#8f9bb4');el(c,3.9,-20,.9,1.7,'#fff')}
+  c.lineWidth=1.4;pth(c,[[-6.8,-15.4],[0,-13.2,6.8,-15.4],[7,-13],[0,-10.8,-7,-13]],'#8a5a3c',HO);if(!bk)el(c,1,-12.6,1.8,1.5,T1,HO)}
+ else if(jb==='archer'){pth(c,[[-5.2,-25],[-6.6,-19,-5.8,-15],[-7.6,-11,-8.8-w*.4,-7.4],[-6.6,-6,-4.6,-7.4],[-2.4,-5,0,-7],[2.4,-5,4.8,-7.4],[6.8,-6,8.8-w*.4,-7.6],[7.6,-11,5.8,-15],[6.8,-19,5.4,-25]],B,HO);pth(c,[[-5.2,-13],[-6.6,-10,-7.4,-7.4],[-4.6,-7.6],[-4,-10,-3.6,-13]],d);
+  if(!bk){c.lineWidth=2;pth(c,[[-5.2,-22],[0,-18.6,5,-14.6]],0,'#7a4e2e');c.lineWidth=1.4}
+  pth(c,[[-6,-16],[0,-14,6,-16],[6.2,-13.4],[0,-11.4,-6.2,-13.4]],'#7a4e2e',HO);if(!bk){el(c,1,-13.2,1.8,1.5,'#ffd97a',HO);rr(c,-6.6,-13.6,3.6,4.2,1.2);c.fillStyle='#a8713f';c.fill();c.strokeStyle=HO;c.stroke()}
+  pth(c,[[-4.6,-26],[-9.6,-22,-9.4,-18.4],[-5,-17,-1,-19.8],[1.2,-18.6,3.4,-19.8],[6.4,-17,9.4,-18.6],[9.6,-22,5,-26]],j==='ht'?'#3f8350':l,HO);c.lineWidth=1.2;pth(c,[[-8.6,-19.4],[-5,-18.4,-1.2,-21],[1.2,-20,3.5,-21],[6.2,-18.4,8.6,-19.6]],0,T1);c.lineWidth=1.4}
+ else{pth(c,[[-5.2,-25],[-6.8,-19,-6,-14.5],[-7.8,-11,-8.6-w*.4,-7.2],[0,-4.6,8.6-w*.4,-7.4],[7.8,-11,6,-14.5],[6.8,-19,5.4,-25]],B,HO);pth(c,[[-5.4,-13],[-6.6,-10,-7.3,-7],[-4,-6.2],[-3.6,-9,-3.4,-13]],d);
+  if(!bk){c.lineWidth=2;pth(c,[[4.6,-23],[0,-18,-6,-13.6]],0,T1);c.lineWidth=1.4}pth(c,[[-6.2,-15.4],[0,-13.4,6.2,-15.4],[6.4,-13],[0,-11,-6.4,-13]],T1,HO);if(!bk){rr(c,-9,-13.8,5.4,5.6,1.6);c.fillStyle='#b9804f';c.fill();c.strokeStyle=HO;c.stroke();el(c,-6.3,-11,.8,.8,'#ffe6a0')}}
+}
+/* 領口：蓋住頭與身體的接縫 */
+function heroCollar(c,jb,j,L,sy,bk){const T1=L.trim;
+ if(jb==='novice'||jb==='sword'){const f=jb==='sword'?(j==='rk'?'#c23a4c':'#e8b04a'):'#e2694f',d=sh2(f,-.2);pth(c,[[-6,-22],[-13-sy,-22.5,-16-sy*2,-16.5+sy],[-13-sy*1.6,-16.4,-11.5-sy*1.4,-14],[-9,-18.5,-4,-19.6]],d,HO);pth(c,[[-7.4,-24.5],[0,-20.8,7.6,-24.5],[8.2,-21.6,6.2,-20.4],[0,-17.6,-6.4,-20.4],[-8.2,-21.8,-7.4,-24.5]],f,HO)}
+ else if(jb==='mage'){pth(c,[[-6,-25],[-9.6,-22.6,-9.4,-19.6],[-4.4,-20.2,1,-16.8],[6,-20.2,9.6,-19.6],[9.8,-22.6,6.4,-25]],j==='wz'?'#7d48d0':'#747bd8',HO);c.lineWidth=1.2;pth(c,[[-8.7,-20.7],[-4,-21.2,1,-18],[5.8,-21.2,8.9,-20.7]],0,T1);c.lineWidth=1.4;if(!bk){hStar(c,1,-19.4,3.3,'#ffe27a')}}}
+function hStar(c,x,y,r,f){c.beginPath();for(let i=0;i<10;i++){const a=i*TAU/10-Math.PI/2,q=i%2?r*.48:r;c[i?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();c.fillStyle=f;c.fill();c.strokeStyle=HO;c.stroke()}
+function drawHero(c,o){const j=o.job,L=(o.r3?JX:JOBS)[j].pal,t=o.t||0,mv=o.moving,w=o.walk||0,sw=mv?Math.sin(w):0,bob=mv?-Math.abs(Math.cos(w))*2.4:Math.sin(t*2.6)*.7,a=o.atk==null?-1:o.atk,bk=o.back,jb=JOBS[j].from||j,mage=jb==='mage',ride=j==='rk'&&!o.dead,sy=mv?1.2+Math.sin(w*2)*.8:Math.sin(t*1.9)*.55;
+ c.save();c.lineJoin=c.lineCap='round';c.lineWidth=1.4;c.strokeStyle=HO;if(o.flip)c.scale(-1,1);if(o.dead){c.translate(0,-8);c.rotate(-1.5)}
  if(a>=0&&o.wty!=='bow'&&o.wty!=='staff')c.translate(Math.sin(a*Math.PI)*5,0);
- if(ride){drawBird(c,t,w,mv);c.translate(-3,-25+(mv?-Math.abs(Math.sin(w))*2:0))}else for(const[x,s]of[[-4.5,sw],[4.5,-sw]]){const y=-Math.max(0,s)*3.4,dx=s*2.6;rr(c,x-3.3+dx,-10+y,6.6,8,2);c.fillStyle=L.leg;c.fill();c.stroke();rr(c,x-3.8+dx,-4.6+y,8.4,5,2.4);c.fillStyle=o.boot||L.boot;c.fill();c.stroke()}
+ const bc=o.boot||L.boot;
+ if(ride){drawBird(c,t,w,mv);c.lineWidth=1.4;c.translate(-3,-25+(mv?-Math.abs(Math.sin(w))*2:0))}else for(const[x,s]of[[-3.9,sw],[3.9,-sw]]){c.save();c.translate(s*3,0);heroLeg(c,x,-.6-Math.max(0,s)*3.4,L,bc);c.restore()}
  c.translate(0,bob);
+ const SL1=jb==='sword'?sh2(L.body,.05):L.body,cu=jb==='sword'?'#e6ebf4':L.trim,aw=mage?3.7:2.5;
  const wep=()=>{let ang=.35,hx=11,hy=-13+sw*1.4;if(o.wty==='bow'){ang=0;hx=12+(a>=0?1:0);hy=-16}else if(o.wty==='staff'){ang=.12;if(a>=0){hy-=Math.sin(a*Math.PI)*8;ang=.5*Math.sin(a*Math.PI)}}else if(a>=0){const e=a<.25?a/.25*-.9:lerp(-.9,2.3,1-Math.pow(1-(a-.25)/.75,3));ang=.35+e;hx=11+Math.max(0,e)*1.6;hy=-14+Math.max(0,e)*.6}
-  c.strokeStyle=INK;c.lineWidth=6.4;c.beginPath();c.moveTo(6,-19);c.lineTo(hx,hy);c.stroke();c.strokeStyle=L.body;c.lineWidth=3.6;c.beginPath();c.moveTo(6,-19);c.lineTo(hx-1,hy);c.stroke();
+  c.lineWidth=1.4;const q=Math.hypot(hx-5.5,hy+20),ex=hx-(hx-5.5)/q*2.2,ey=hy-(hy+20)/q*2.2;heroArm(c,5.5,-20,ex,ey,SL1,cu,aw);
   c.save();c.translate(hx,hy);if(bk&&a<0)c.rotate(-.1);c.rotate(ang);drawWeapon(c,o.wty,o.wtier||1,o.ref||0);c.restore();
-  if(o.wty==='bow'&&a>=0&&a<.5){c.strokeStyle='#7a4a2c';c.lineWidth=1.6;c.beginPath();c.moveTo(hx-8,hy);c.lineTo(hx+10,hy);c.stroke()}
-  c.lineWidth=1.8;el(c,hx,hy,3,3,'#ffd9b8',INK)};
- if(bk)wep();
- const cape=()=>{if(o.cape)drawCape(c,o.cape,bk,sw,t);else if(o.job==='ht'){c.beginPath();c.moveTo(-9,-23);c.quadraticCurveTo(-17-sw*2,-12,-16-Math.abs(sw)*4,-2);c.lineTo(-8,-6);c.lineTo(-2,-1);c.lineTo(bk?12:4,-6);c.lineTo(9,-23);c.closePath();c.fillStyle='#3f7a4a';c.fill();c.stroke()}
-  if(!o.cape&&jb==='sword'){c.beginPath();c.moveTo(-8,-22);c.quadraticCurveTo(-15-sw*2,-12,-14-Math.abs(sw)*4,-4);c.lineTo(bk?12:3,-4);c.lineTo(8,-22);c.closePath();c.fillStyle=o.job==='rk'?'#b0263f':'#8f2f3a';c.fill();c.stroke()}
-  if(jb==='archer'){c.save();c.translate(-8,-18);c.rotate(-.45);rr(c,-3.6,-9,7.2,17,2);c.fillStyle='#9a6b3f';c.fill();c.stroke();for(const x of[-2,1.6]){c.fillStyle='#fff';c.fillRect(x-1,-14,2.4,6)}c.restore()}};
+  if(o.wty==='bow'&&a>=0&&a<.5){c.lineWidth=1.6;pth(c,[[hx-8,hy],[hx+10,hy]],0,'#7a4a2c')}
+  c.lineWidth=1.4;el(c,hx,hy,2.5,2.3,HK,HO)};
+ if(bk)wep();c.lineWidth=1.4;
+ const cape=()=>{c.lineWidth=1.4;if(o.cape){drawCape(c,o.cape,bk,sw,t);c.lineWidth=1.4}
+  else if(j==='ht'||jb==='sword'){const f=j==='ht'?'#3f7a4a':j==='rk'?'#b0263f':'#9c3644',e=13+Math.abs(sw)*3.5+sy;
+   pth(c,[[-6.5,-24],[-13-sy,-15,-e-1,-4],[-e+2.4,-1.6,-e+4.6,-3.6],[-e*.3-3,-.6,-e*.2,-3.4],[bk?4:0,-.8,bk?8:3,-3.6],[bk?10:4,-2.6,bk?12:5,-4.4],[bk?11:8,-16,7,-24]],f,HO);
+   pth(c,[[-7,-20],[-10.5-sy*.5,-12,-e+3.4,-4]],0,sh2(f,-.25));if(bk){pth(c,[[0,-20],[0,-12,-1,-4.4]],0,sh2(f,-.25))}}
+  if(jb==='archer'){c.save();c.translate(-8,-19);c.rotate(-.45);for(const x of[-2,1.4]){c.lineWidth=1.3;pth(c,[[x,-8],[x,-12]],0,'#8a5a34');pth(c,[[x-1.5,-10.6],[x,-15.4],[x+1.5,-10.6]],x<0?'#fff':'#ffb4a0',HO)}c.lineWidth=1.4;rr(c,-3.6,-9,7.2,17,2.8);c.fillStyle='#9a6b3f';c.fill();c.strokeStyle=HO;c.stroke();pth(c,[[-3.4,-5.4],[3.4,-5.4]],0,'#e8c27a');c.restore()}};
  if(!bk){if(o.wing)drawLight(c,t);cape()}
- c.strokeStyle=INK;c.lineWidth=5.8;c.beginPath();c.moveTo(-7,-19);c.lineTo(-10,-12-sw*1.6);c.stroke();c.strokeStyle=L.body;c.lineWidth=3;c.beginPath();c.moveTo(-7,-19);c.lineTo(-10,-12.5-sw*1.6);c.stroke();c.lineWidth=1.8;el(c,-10,-11-sw*1.6,2.6,2.6,'#ffd9b8',INK);
- const hem=mage?12:o.job==='novice'?8.6:10,hy=mage?-4:-7;c.beginPath();c.moveTo(-7,-24);c.lineTo(7,-24);c.lineTo(hem,hy);c.quadraticCurveTo(0,hy+3,-hem,hy);c.closePath();c.fillStyle=L.body;c.fill();c.strokeStyle=INK;c.stroke();
- c.fillStyle=L.trim;c.fillRect(-8.4,-14,16.8,2.8);if(!bk){c.fillRect(2,-23,2,9);el(c,3,-12.6,2,2,'#fff2b8')}
- if(o.job==='wz'&&!bk){c.fillStyle='#ffcf45';c.fillRect(-1.6,-12,3.4,9);c.beginPath();c.moveTo(-11,-6);c.quadraticCurveTo(0,-1,11,-6);c.lineWidth=2.4;c.strokeStyle='#ffcf45';c.stroke();c.strokeStyle=INK;c.lineWidth=1.8}
- if(o.atier>=2)for(const s of[-1,1])el(c,s*7.6,-21,4.4,3.4,['','','#b07a4a','#ccd6e6','#ffd35c','#e0505c','#fff3c0',o.acol||'#8fe0ff'][o.atier],INK);
- if(bk){cape();if(o.wing)drawLight(c,t)}
+ c.lineWidth=1.4;if(!bk)heroHairB(c,jb,j,L.hair,sy,0);
+ {const hx=-9.8,hy=-11.5-sw*1.6;heroArm(c,-5.5,-20,hx+.6,hy-1.8,SL1,cu,aw);el(c,hx,hy,2.2,2.1,HK,HO)}
+ if(ride){c.lineWidth=1.4;heroLeg(c,4,3.4,L,bc)}
+ heroBody(c,jb,j,L,sw,bk,o.r3);
+ if(o.atier>=2)for(const s of[-1,1]){const f=['','','#b07a4a','#ccd6e6','#ffd35c','#e0505c','#fff3c0',o.acol||'#8fe0ff'][o.atier]||'#8fe0ff';pth(c,[[s*4.4,-24],[s*9.8,-24.6,s*10.8,-19],[s*8,-17.6,s*5.2,-18.8]],f,HO);el(c,s*7.8,-21.8,1.5,.9,'#ffffffaa')}
+ heroCollar(c,jb,j,L,sy,bk);
+ if(bk){cape();if(o.wing)drawLight(c,t);c.lineWidth=1.4}
  c.save();c.translate(1,-36+(mv?Math.sin(w*2)*.5:0));
- el(c,0,0,15,13.8,bk?L.hair:'#ffe0c4',INK);
- if(bk){c.beginPath();c.moveTo(-15,0);c.quadraticCurveTo(-13,14,-5,13);c.lineTo(0,10);c.lineTo(5,14);c.quadraticCurveTo(14,13,15,0);c.fillStyle=L.hair;c.fill();c.stroke();c.strokeStyle='#ffffff55';c.lineWidth=2;c.beginPath();c.arc(0,0,10,-2.4,-1.2);c.stroke()}
- else{el(c,-9,4.5,2.6,1.6,'#ff9d94aa');el(c,11.4,4.5,2.2,1.6,'#ff9d94aa');const bl=(t%3.6)<.12;
-  if(o.dead){c.lineWidth=1.8;for(const x of[-3.5,8]){c.beginPath();c.moveTo(x-2,-1);c.lineTo(x+2,3);c.moveTo(x+2,-1);c.lineTo(x-2,3);c.stroke()}}
-  else for(const x of[-3.4,7.6]){if(bl){c.lineWidth=1.6;c.beginPath();c.moveTo(x-2.2,2);c.lineTo(x+2.2,2);c.stroke()}else{el(c,x,1.6,2.5,3.7,'#3a2340');el(c,x+.2,3.2,1.7,1.7,mage?'#7a6ae0':'#8a5a3c');el(c,x-.7,0,1,1.3,'#fff')}}
-  c.lineWidth=1.3;c.strokeStyle='#8a4038';c.beginPath();if(a>=0){el(c,2.4,7.6,1.8,2,'#a8433f')}else{c.arc(2.4,6,2,.4,2.7);c.stroke()}
-  c.lineWidth=1.8;c.strokeStyle=INK;c.beginPath();c.moveTo(-15,3);c.quadraticCurveTo(-18,-15,0,-15.4);c.quadraticCurveTo(17,-15,15,0);c.quadraticCurveTo(12,-3,11,-6);c.quadraticCurveTo(8,-2,4,-3);c.quadraticCurveTo(4,-5,3,-6);c.quadraticCurveTo(-1,-1,-6,-1);c.quadraticCurveTo(-6,-4,-6,-5);c.quadraticCurveTo(-9,1,-12,7);c.closePath();c.fillStyle=L.hair;c.fill();c.stroke();c.strokeStyle='#ffffff66';c.lineWidth=2;c.beginPath();c.arc(0,-1,10.8,-2.3,-1.4);c.stroke()}
- drawHat(c,o.hat||'',o.job,bk);c.restore();
- if(!bk)wep();if(o.job==='ht'&&!o.dead&&!o.nofal){c.translate(-27+Math.sin(t*1.7)*3,-58+Math.sin(t*2.6)*4);drawFalcon(c,t)}c.restore()}
+ if(bk){const H=L.hair,d=sh2(H,-.2);el(c,0,-1.4,15.2,14.6,H,HO);c.save();c.translate(0,36);if(mage)heroHairB(c,jb,j,H,sy,1);c.restore();
+  pth(c,[[-15.2,-2],[-16,8,-11.4,12.5],[-9,10.6,-7.4,11.6],[-4.4,15,-1,12.4],[2,15,5,12.2],[9,13.6,11.4,11.4],[16,7,15.2,-2],[14,-16,-14,-16,-15.2,-2]],H,HO);c.lineWidth=1.1;for(const x of[-7,-1,5.4])pth(c,[[x*.7,-5],[x*1.15,3,x,9]],0,d);c.lineWidth=2.1;pth(c,[[-9.4,-6.6],[-5.6,-11,-1,-11.4]],0,sh2(H,.42));c.lineWidth=1.4;
+  if(jb==='sword'){const g=j==='rk';pth(c,[[-2,2],[-5-sy*2,g?14:9,-2-sy*2.6,g?24:14],[2,g?18:10,2.4,2]],H,HO);el(c,0,1.6,3,1.9,L.trim,HO)}}
+ else{heroFace(c,j,t,a,o);heroHairF(c,jb,j,L.hair,sy);if(j==='novice'&&!o.hat)pth(c,[[-1,-16],[-3+sy,-22,-7+sy,-21.5],[-4,-18.5,1.4,-16]],L.hair,HO)}
+ drawHat(c,o.hat||'',j,bk);c.restore();c.lineWidth=1.4;
+ if(jb==='archer'&&!bk)heroBraid(c,L.hair,j==='ht'?'#4fb06a':'#ff7a5c',sy);
+ if(!bk)wep();if(j==='ht'&&!o.dead&&!o.nofal){c.translate(-27+Math.sin(t*1.7)*3,-58+Math.sin(t*2.6)*4);drawFalcon(c,t)}c.restore()}
 
 /* ============ 魔物繪圖 ============ */
 const eyes=(c,x1,x2,y,s=1,col='#38202e')=>{for(const x of[x1,x2]){el(c,x,y,2.3*s,3.2*s,col);el(c,x-.7*s,y-1.2*s,.9*s,1.1*s,'#fff')}};
@@ -1156,7 +1226,7 @@ function sanctum(c,t,n,job){const col={rk:'#ff9a3a',wz:'#7ae0ff',ht:'#c8ff7a'}[j
 
 /* ============ ★5 卡片圖鑑 ============ */
 const CDK=Object.keys(CARDS).sort((a,b)=>(MON[a].rare?1e3:MON[a].lv)-(MON[b].rare?1e3:MON[b].lv)),big1=k=>MON[k].boss||MON[k].rare,cdxN=()=>CDK.reduce((n,k)=>n+(S.cdx[k]?1:0),0);
-const cdxOne=k=>big1(k)?{all:10,fin:4}:{all:4,atkP:3},cdxB=()=>{const r={all:0,atkP:0,fin:0};for(const k of CDK)if(S.cdx[k]){const o=cdxOne(k);for(const q in o)r[q]+=o[q]}if(cdxN()>=CDK.length)r.all+=100;return r};
+const cdxOne=k=>big1(k)?{all:2,fin:1}:{all:1,atkP:1},cdxB=()=>{const r={all:0,atkP:0,fin:0};for(const k of CDK)if(S.cdx[k]){const o=cdxOne(k);for(const q in o)r[q]+=o[q]}if(cdxN()>=CDK.length)r.all+=20;return r};
 function markCdx(){let n=0;for(const k of CDK)if(!S.cdx[k]&&has5(k)){S.cdx[k]=1;n++;if(started)shout(`卡片圖鑑點亮【${CARDS[k].n}】！（${cdxN()}/${CDK.length}）`,'gold')}if(n&&started)SND.card();return n}
 /* 單種卡片目前的最高星與換算張數（含已鑲嵌） */
 function cdxSt(k){let st=0,v=0;const add=(id,c)=>{st=Math.max(st,starOf(id));v+=VAL[starOf(id)]*c};for(let n=1;n<=5;n++){const id=mkC(k,n),c=bagN(id);if(c>0)add(id,c)}for(const i of S.items)for(const id of i.c)if(ck(id)===k)add(id,1);return{st,v}}
@@ -1478,7 +1548,7 @@ const V={
    h+=`<div class="det"><div class="row"><img src="${icon('card:'+k)}" alt=""><div class="t"><b>${CARDS[k].n}${selSock?'（已鑲嵌）':' ×'+fmt(bagN(id))}</b><span class="stars">${'★'.repeat(st)}<i>${'★'.repeat(5-st)}</i></span>${st===5?' <span class="awk">覺醒：20% 落雷</span>':''}<br><small>${cardT(id)}${st<5?`<br>下一星：${cardT(id,st+1)}`:''}</small></div></div><div class="a">${st<5?has5(k)&&hv>=nd?cf(ua,`⬆️ 再升一張 ★${st+1}（${fmt(hv)}/${nd}）`,'已經有 ★5 了，確定再升？'):btn(ua,`⬆️ 同名卡升星 ★${st+1}（${fmt(hv)}/${nd}）`,'g',hv<nd):''}${selSock?btn(`pull:${selSock.u}:${selSock.q}`,'拆下 500幣','',S.zeny<500):['w','a'].map(s=>{const i=eqd(s),nm=s==='w'?'武器':'防具';return i?btn('put:'+i.u,i.c.length<SLOTS[s]?'裝到'+nm:nm+'已滿','',i.c.length>=SLOTS[s]):''}).join('')+cf('melt1:'+id,`♻️ 分解${st>1?'':' '+fmt(hv)+' 張'}（+${fmt(invest(id)*essOf(k)*(st>1?1:hv))} 精華）`,st===5?'這是 ★5！確定分解？':'確定分解？')}</div>${mb}${hv||st>1?`<div style="margin-top:7px"><small class="mut">重複的 ${CARDS[k].n}：</small>${btn('pol1:'+k,polOf(k)==='keep'?'留著升星（點此改為分解）':'一鍵分解時會分解（點此改為留著）',polOf(k)==='keep'?'g':'')}</div>`:''}</div>`}
   else h+='<p class="mut" style="margin:8px 0">點一張卡片，就能查看效果、升星或鑲嵌。</p>';
   const L=ids.filter(T0[cardF]);h+=`<h3>我的卡片（${fmt(ids.reduce((a,k)=>a+bagN(k),0))} 張）</h3><div class="fl">${FN.map(([k,n])=>btn('cf:'+k,`${n} ${ids.filter(T0[k]).length}`,cardF===k?'g':'')).join('')}</div>`;
-  return h+(L.length?`<div class="grid">${L.map(k=>`<button class="tile ${!selSock&&selCard===k?'sel':''}" data-a="cs:${k}"><img src="${icon('card:'+ck(k))}" alt="">${can(k)?'<span class="up">⬆</span>':''}<span class="n">${fmt(bagN(k))}</span><span class="s">${'★'.repeat(starOf(k))}</span><br>${CARDS[ck(k)].n.replace('卡片','')}</button>`).join('')}</div>`:`<p class="mut">${ids.length?'這個分類沒有卡片。':'還沒有卡片。擊敗魔物有機率掉落，看到金色光柱就去撿！'}</p>`)+'<p class="mut" style="margin-top:10px">⬆ 代表材料足夠，可以升星。已有 ★5 的卡片，多的會預設拿去分解，不再提示升星。3 張 ★1 同名卡合成 1 張 ★2，之後每升 1 星再用 3 張 ★1 同名卡。</p>'},
+  return h+(L.length?`<div class="grid">${L.map(k=>`<button class="tile ${!selSock&&selCard===k?'sel':''}" data-a="cs:${k}"><img src="${icon('card:'+ck(k))}" alt="">${can(k)?'<span class="up">⬆</span>':''}<span class="n">${fmt(bagN(k))}</span><span class="s">${'★'.repeat(starOf(k))}</span><br>${CARDS[ck(k)].n.replace('卡片','')}</button>`).join('')}</div>`:`<p class="mut">${ids.length?'這個分類沒有卡片。':'還沒有卡片。擊敗魔物有機率掉落，看到金色光柱就去撿！'}</p>`)+'<p class="mut" style="margin-top:10px">⬆ 代表材料足夠，可以升星。已有 ★5 的卡片，多的會預設拿去分解，不再提示升星。每升 1 星，效果多 50%（★5 是 ★1 的 3 倍）。身上鑲兩張同名卡時，第二張效果減半。3 張 ★1 同名卡合成 1 張 ★2，之後每升 1 星再用 3 張 ★1 同名卡。</p>'},
  refine(){const seg=`<div class="seg">${btn('rt:0','🔨 精煉',refTab?'':'g')}${btn('rt:1','✨ 裝備附魔',refTab?'g':'')}</div>`;if(refTab)return seg+V.ench();return seg+V.refine0()},
  ench(){const L=SL.map(eqd).filter(Boolean);let i=item(refU);if(!i||!L.includes(i))i=L[0];if(!i)return'<p>請先裝備武器或防具。</p>';refU=i.u;if(enP&&enP.u!==i.u)enP=null;
   let h=`<div class="row"><img src="${icon('eq:'+i.id)}" alt=""><div class="t"><b>${esc(itemName(i))}</b><small>每件裝備可附 3 條效果，不會失敗，也不影響精煉與卡片</small></div></div><div class="slotpick" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${L.map(q=>btn('ref:'+q.u,EQ[q.id].n,q===i?'g':'')).join('')}</div>`;
@@ -1517,7 +1587,7 @@ V.temple=()=>{const J=JX[S.job],s=SK3[S.job],ok=canReb(),r=S.reb;let h=`<div cla
   ${r?'':`<p><b style="display:inline;font-size:13px">${J.name}</b>：${J.desc}全素質 +${J.all}、攻擊力 ×${J.atkM}（目前 ×${JOBS[S.job].atkM}）、最大 HP 約 ×${(J.hp/JOBS[S.job].hp).toFixed(1)}</p>`}<div class="row"><img src="${icon('sk:'+s.ic)}" alt=""><div class="t"><b style="text-align:left;font-size:14px">${s.n}</b><small>${s.d}</small></div></div></div>`;
  if(r)h+=`<h3>轉生天賦：剩餘 <b style="color:#c4631a;font-size:16px">${S.tp}</b> 點</h3>`+Object.keys(TAL).map(k=>{const t=TAL[k],v=S.tal[k]||0;return`<div class="row"><div class="t"><b>${t[0]}　Lv.${v}</b><small>${t[1]} ×${tx(k).toFixed(2)}　→　×${(tx(k)+t[2]).toFixed(2)}</small></div>${btn('tal:'+k,'+1','g',S.tp<1)}</div>`}).join('')+`<div style="margin-top:10px;text-align:right">${cf('talr','重置天賦（1,000,000幣）','確定重置所有天賦？','',S.zeny<1e6||!Object.values(S.tal).some(Boolean))}</div>`;
  return h};
-V.cdx=()=>{const n=cdxN(),tot=CDK.length,b=cdxB(),can=cdxCan();let h=`<div class="essb"><b>★5 覺醒圖鑑 ${n}/${tot}</b><div class="bar" style="--c:#e2a323;margin:7px 0"><i style="transform:scaleX(${n/tot})"></i></div><p>永久加成：全素質 +${b.all}、物攻與魔攻 +${b.atkP}%、最終傷害 +${b.fin}%</p><div class="a">${can.length?cf('cdm',`🔗 一鍵合成 ★5（${can.length} 種可點亮）`,`確定合成 ${can.length} 種？`,'g'):btn('x','🔗 一鍵合成 ★5（目前材料不足）','',true)}</div></div><p class="mut">卡片升到 ★5 就會永久點亮，之後分解也不會消失。一般魔物每張：全素質 +4、攻擊 +3%。頭目與稀有王每張：全素質 +10、最終傷害 +4%。全部點亮再加全素質 +100。</p>`;
+V.cdx=()=>{const n=cdxN(),tot=CDK.length,b=cdxB(),can=cdxCan();let h=`<div class="essb"><b>★5 覺醒圖鑑 ${n}/${tot}</b><div class="bar" style="--c:#e2a323;margin:7px 0"><i style="transform:scaleX(${n/tot})"></i></div><p>永久加成：全素質 +${b.all}、物攻與魔攻 +${b.atkP}%、最終傷害 +${b.fin}%</p><div class="a">${can.length?cf('cdm',`🔗 一鍵合成 ★5（${can.length} 種可點亮）`,`確定合成 ${can.length} 種？`,'g'):btn('x','🔗 一鍵合成 ★5（目前材料不足）','',true)}</div></div><p class="mut">卡片升到 ★5 就會永久點亮，之後分解也不會消失。一般魔物每張：全素質 +1、攻擊 +1%。頭目與稀有王每張：全素質 +2、最終傷害 +1%。全部點亮再加全素質 +20。</p>`;
  if(cdxSel){const k=cdxSel,on=S.cdx[k],t=cdxSt(k),mp=Object.values(MAPS).find(m=>m.mon.includes(k)||m.boss===k);h+=`<div class="det"><div class="row"><img src="${icon('card:'+k)}" alt="" ${on?'':'style="filter:grayscale(1);opacity:.6"'}><div class="t"><b>${CARDS[k].n}${on?'　✔ 已點亮':''}</b><small>${on?'':t.st?`目前 ★${t.st}／需 ★5 點亮（換算 ${Math.min(12,t.v)}/12 張）<br>`:'尚未取得（需 12 張 ★1）<br>'}★5 效果：${cardT(k,5)}<br>掉落：${MON[k].n} ${MON[k].card}%（${mp?mp.n:'隨機稀有王'}）</small></div></div></div>`}
  for(const[t,f]of[['頭目與稀有王',big1],['一般魔物',k=>!big1(k)]]){const l=CDK.filter(f);h+=`<h3>${t}（${l.filter(k=>S.cdx[k]).length}/${l.length}）</h3><div class="grid">${l.map(k=>{const on=S.cdx[k],t=on?null:cdxSt(k);return`<button class="tile ${on?'lit':'gray'} ${cdxSel===k?'sel':''}" data-a="cxs:${k}"><img src="${icon('card:'+k)}" alt="">${CARDS[k].n.replace('卡片','')}<br>${on?'<span class="s">★★★★★</span>':t.st?`★${t.st}　${Math.min(12,t.v)}/12`:'未取得'}</button>`}).join('')}</div>`}return h};
 V.race=()=>{const r=S.race,ok=is2();return`<div class="essb"><b>⏱️ 十二王頭目連戰競速</b><p>依序單挑地圖一到十二的所有頭目，限時 30 分鐘。沒有小怪、AI 玩家和掉落，倒下不用重打，王的血量會保留，但計時加 10 秒。通關得 150 精華與 3,000,000 星幣，破紀錄再加 150 精華。</p>${r.best?`<p>🏆 最快 <b>${rt(r.best)}</b>　${r.job} Lv.${r.lv}　通關 ${r.n} 次　上次 ${rt(r.last)}</p><p>各宮累計：${r.sp.map((t,i)=>`${i+1}宮 ${rt(t)}`).join('、')}</p>`:r.far?`<p>最遠紀錄：擊敗 ${r.far} 位頭目</p>`:''}<div class="a">${race?btn('rquit','放棄目前的連戰','r'):!ok?btn('x','🔒 需要二轉職業','',true):warpOn?btn('rgo','⚔️ 開始連戰','g'):btn('guide','找露米開始挑戰','g')}${r.best?btn('rcopy','📋 複製戰績'):''}</div></div>`};
